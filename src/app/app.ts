@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { LandingPageComponent } from '../components/landing-page/landing-page.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [LandingPageComponent],
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('salon-website');
-}
+export class App {}

@@ -1,0 +1,312 @@
+<div
+  class="min-h-screen bg-[#050505] text-white selection:bg-gold selection:text-black font-sans relative overflow-hidden"
+>
+  @if (cfg.features.showThreeJS) {
+    <div
+      #canvasContainer
+      class="fixed inset-0 z-0 pointer-events-none opacity-60 mix-blend-screen"
+    ></div>
+  }
+
+  <button
+    (click)="openWhatsApp()"
+    class="fixed bottom-8 right-8 z-50 bg-[#25D366] hover:bg-[#1ebe5d] text-white p-4 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.4)] transition-all transform hover:scale-110 flex items-center justify-center"
+  >
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.63 1.438h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+      />
+    </svg>
+  </button>
+
+  <nav
+    class="fixed top-0 w-full z-40 bg-[#050505]/70 backdrop-blur-xl border-b border-white/5 shadow-2xl"
+  >
+    <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <h1 class="text-2xl font-serif tracking-[0.2em] text-[#D4AF37]">
+        {{ cfg.content.nav.logoText }}
+      </h1>
+      <a
+        href="#booking"
+        class="bg-gradient-to-r from-[#D4AF37] to-[#F1D592] text-black px-6 py-2 font-bold uppercase text-xs rounded-full hover:shadow-[0_0_15px_rgba(212,175,55,0.5)] transition-all"
+      >
+        {{ cfg.content.nav.btnText }}
+      </a>
+    </div>
+  </nav>
+
+  <section class="relative h-screen flex items-center justify-center text-center px-6">
+    <div
+      class="z-10 max-w-4xl mt-16 bg-black/30 p-12 rounded-3xl backdrop-blur-md border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+    >
+      <span class="text-[#D4AF37] uppercase tracking-[0.4em] text-sm mb-4 block drop-shadow-lg">{{
+        cfg.content.hero.since
+      }}</span>
+      <h2 class="text-6xl md:text-8xl font-serif mb-6 leading-tight drop-shadow-2xl">
+        {{ cfg.content.hero.title }} <br />
+        <span class="italic text-gray-400">{{ cfg.content.hero.subtitle }}</span>
+      </h2>
+      <div class="flex flex-col md:flex-row gap-6 justify-center mt-10">
+        <a
+          href="#booking"
+          class="bg-[#D4AF37] text-black px-10 py-4 font-bold uppercase tracking-widest rounded-full hover:bg-white hover:scale-105 transition-all shadow-[0_10px_30px_rgba(212,175,55,0.2)]"
+        >
+          {{ cfg.content.hero.mainCta }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-black/80 backdrop-blur-sm py-10 border-y border-white/5 relative z-10">
+    <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      @for (trust of cfg.content.trustBar; track trust.label) {
+        <div>
+          <p class="text-2xl font-serif text-[#D4AF37]">{{ trust.metric }}</p>
+          <p class="text-[10px] uppercase text-gray-500 tracking-widest">{{ trust.label }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <section class="py-24 relative z-10 bg-gradient-to-b from-transparent to-[#0A0A0A]">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16">
+        @for (model of cfg.content.modelLooks; track model.title) {
+          <div
+            class="group relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5"
+          >
+            <img
+              [src]="model.image"
+              class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 p-10">
+              <span
+                class="bg-[#D4AF37] text-black text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-full mb-4 inline-block"
+                >{{ model.gender }}</span
+              >
+              <h3 class="text-3xl font-serif mb-2">{{ model.title }}</h3>
+              <p class="text-gray-400 text-sm max-w-sm">{{ model.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="py-24 bg-[#0A0A0A] relative z-10 border-t border-white/5">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center mb-16">
+        <h3 class="text-5xl font-serif mb-8">Curated Treatments</h3>
+
+        <div
+          class="inline-flex bg-white/5 p-2 rounded-full border border-white/10 backdrop-blur-md"
+        >
+          <button
+            (click)="setCategory('Women')"
+            [class]="
+              activeCategory() === 'Women'
+                ? 'bg-[#D4AF37] text-black shadow-lg'
+                : 'text-gray-400 hover:text-white'
+            "
+            class="px-8 py-3 rounded-full font-bold uppercase tracking-widest text-xs transition-all duration-300"
+          >
+            Women's Care
+          </button>
+          <button
+            (click)="setCategory('Men')"
+            [class]="
+              activeCategory() === 'Men'
+                ? 'bg-[#D4AF37] text-black shadow-lg'
+                : 'text-gray-400 hover:text-white'
+            "
+            class="px-8 py-3 rounded-full font-bold uppercase tracking-widest text-xs transition-all duration-300"
+          >
+            Men's Grooming
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 animate-fade-in">
+        @for (sub of cfg.content.services[activeCategory()]; track sub.subCategory) {
+          <div
+            class="bg-white/5 p-6 rounded-2xl border border-white/5 backdrop-blur-sm shadow-xl hover:border-[#D4AF37]/50 transition-colors"
+          >
+            <h4
+              class="text-[#D4AF37] uppercase tracking-widest text-sm border-b border-white/10 pb-2 mb-4"
+            >
+              {{ sub.subCategory }}
+            </h4>
+            <div class="space-y-4">
+              @for (item of sub.items; track item.name) {
+                <div class="group cursor-default flex justify-between items-end">
+                  <div>
+                    <p class="text-lg font-serif group-hover:text-[#D4AF37] transition-colors">
+                      {{ item.name }}
+                    </p>
+                    <p class="text-[10px] text-gray-500 mt-1 uppercase">{{ item.description }}</p>
+                  </div>
+                  <p class="font-bold text-[#D4AF37] text-sm">${{ item.price }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (cfg.features.showGallery) {
+    <section class="py-24 bg-[#050505] relative z-10 border-t border-white/5">
+      <div class="container mx-auto px-6">
+        <h3 class="text-center text-4xl font-serif mb-16">The Aesthetic</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          @for (img of cfg.content.gallery; track img) {
+            <div class="overflow-hidden rounded-2xl aspect-[4/5] shadow-2xl border border-white/5">
+              <img
+                [src]="img"
+                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700 opacity-80 hover:opacity-100 cursor-pointer"
+              />
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section
+    id="booking"
+    class="py-24 bg-[#111] text-white relative z-10 border-t border-[#D4AF37]/20"
+  >
+    <div
+      class="container mx-auto px-6 max-w-xl bg-black p-12 rounded-[40px] shadow-[0_0_50px_rgba(212,175,55,0.1)] border border-white/10"
+    >
+      <div class="text-center mb-10">
+        <h3 class="text-4xl font-serif mb-4 text-[#D4AF37]">Secure Your Session</h3>
+        <p class="text-gray-400 text-sm">Submit your details to schedule via email instantly.</p>
+      </div>
+
+      <form (ngSubmit)="handleBooking()" class="space-y-6">
+        <input
+          [(ngModel)]="bookingData.name"
+          name="name"
+          placeholder="Full Name"
+          required
+          class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all"
+        />
+
+        <input
+          [(ngModel)]="bookingData.email"
+          name="email"
+          type="email"
+          placeholder="Email Address"
+          required
+          class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all"
+        />
+
+        <input
+          [(ngModel)]="bookingData.phone"
+          name="phone"
+          placeholder="Phone/WhatsApp Number"
+          required
+          class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all"
+        />
+
+        <div class="grid grid-cols-2 gap-4">
+          <input
+            [(ngModel)]="bookingData.date"
+            name="date"
+            type="date"
+            required
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all text-gray-400"
+          />
+          <select
+            [(ngModel)]="bookingData.time"
+            name="time"
+            required
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all text-gray-400"
+          >
+            <option value="" disabled selected>Select Time Slot</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="01:00 PM">01:00 PM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="03:00 PM">03:00 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+            <option value="05:00 PM">05:00 PM</option>
+            <option value="06:00 PM">06:00 PM</option>
+          </select>
+        </div>
+
+        <select
+          [(ngModel)]="bookingData.genderCat"
+          (change)="onGenderChange()"
+          name="genderCat"
+          required
+          class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all text-gray-400"
+        >
+          <option value="" disabled selected>Select Main Category</option>
+          <option value="Women">Women's Care & Styling</option>
+          <option value="Men">Men's Grooming</option>
+        </select>
+
+        <select
+          *ngIf="bookingData.genderCat"
+          [(ngModel)]="bookingData.specificService"
+          name="specificService"
+          required
+          class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-[#D4AF37] focus:bg-white/10 outline-none transition-all text-gray-400"
+        >
+          <option value="" disabled selected>Select Specific Treatment</option>
+          @for (sub of availableSubCategories; track sub.subCategory) {
+            <option [value]="sub.subCategory">{{ sub.subCategory }}</option>
+          }
+        </select>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-[#D4AF37] to-[#F1D592] text-black py-5 rounded-xl font-bold uppercase tracking-widest shadow-[0_10px_20px_rgba(212,175,55,0.3)] hover:scale-[1.02] transition-transform"
+        >
+          Confirm Appointment
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="relative z-10 w-full h-96 border-t border-white/10">
+    <iframe
+      [src]="safeMapUrl"
+      class="w-full h-full"
+      style="border: 0"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+
+  <footer
+    class="bg-black py-12 relative z-10 border-t border-[#D4AF37]/30 text-center text-sm text-gray-500"
+  >
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-serif text-[#D4AF37] tracking-[0.2em] mb-4">AURA LUXE</h2>
+      <p class="mb-2">For inquiries and customized salon architectures:</p>
+      <div
+        class="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-6 text-gray-300"
+      >
+        <a [href]="'mailto:' + cfg.footer.email" class="hover:text-[#D4AF37] transition"
+          >✉ {{ cfg.footer.email }}</a
+        >
+        <span class="hidden md:block">•</span>
+        <a [href]="'tel:' + cfg.footer.phone" class="hover:text-[#D4AF37] transition"
+          >📞 {{ cfg.footer.phone }}</a
+        >
+      </div>
+      <p class="mt-8 text-[10px] uppercase tracking-widest text-gray-600">
+        &copy; {{ currentYear }} Copyright ~ {{ cfg.footer.copyrightName }}
+      </p>
+    </div>
+  </footer>
+</div>

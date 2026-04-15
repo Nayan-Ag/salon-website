@@ -1,0 +1,88 @@
+{
+    "features": {
+      "showThreeJS": true,
+      "showTestimonials": true,
+      "showGallery": true
+    },
+    "contact": {
+      "whatsappNumber": "919695443461",
+      "whatsappMessage": "Hi, I'm interested in booking a premium salon appointment.",
+      "bookingEmail": "nayan.agarwal.2022@gmail.com"
+    },
+    "footer": {
+      "copyrightName": "nayan agarwal",
+      "email": "nayan.agarwal.2022@gmail.com",
+      "phone": "+91-9695443461"
+    },
+    "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.183948560877!2d-73.98773132426385!3d40.75797863481235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1714035000000!5m2!1sen!2sus",
+    "content": {
+      "nav": {
+        "logoText": "AURA LUXE",
+        "btnText": "Book Now"
+      },
+      "hero": {
+        "since": "Est. 2014 • LUXURY",
+        "title": "Where Beauty Meets",
+        "subtitle": "Soul",
+        "mainCta": "Schedule Transformation",
+        "subCta": "View Lookbook"
+      },
+      "trustBar": [
+        { "metric": "5k+", "label": "Happy Clients" },
+        { "metric": "12", "label": "Master Stylists" },
+        { "metric": "100%", "label": "Organic Products" },
+        { "metric": "4.9", "label": "Google Rating" }
+      ],
+      "modelLooks": [
+        {
+          "gender": "Women",
+          "title": "The Glass Hair Aesthetic",
+          "image": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=800&auto=format&fit=crop",
+          "desc": "Ultra-glossy, flawless finish emphasizing healthy, hydrated hair."
+        },
+        {
+          "gender": "Men",
+          "title": "The Executive Groom",
+          "image": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=800&auto=format&fit=crop",
+          "desc": "Sharp fades, defined beard styling, and revitalizing skin treatments."
+        }
+      ],
+      "services": {
+        "Women": [
+          { "subCategory": "Haircuts & Styling", "items": [{ "name": "Signature Cut", "price": "85", "description": "Includes wash & blowdry" }] },
+          { "subCategory": "Hair Coloring", "items": [{ "name": "Balayage", "price": "210", "description": "Hand-painted dimension" }] },
+          { "subCategory": "Facials & Skincare", "items": [{ "name": "24K Gold Facial", "price": "180", "description": "Anti-aging luxury" }] },
+          { "subCategory": "Makeup", "items": [{ "name": "Party Glam", "price": "120", "description": "Full face with lashes" }] },
+          { "subCategory": "Bridal Packages", "items": [{ "name": "Royal Bride", "price": "500", "description": "Pre-bridal + Main day" }] },
+          { "subCategory": "Nail Artistry", "items": [{ "name": "Acrylic Extensions", "price": "60", "description": "With gel polish" }] },
+          { "subCategory": "Body Waxing", "items": [{ "name": "Full Body Wax", "price": "90", "description": "Painless chocolate wax" }] },
+          { "subCategory": "Body Spa", "items": [{ "name": "Aromatherapy", "price": "150", "description": "60-minute relaxing massage" }] },
+          { "subCategory": "Hair Spa & Botox", "items": [{ "name": "Keratin Treatment", "price": "250", "description": "Frizz-free smoothness" }] },
+          { "subCategory": "Lash & Brow", "items": [{ "name": "Lash Extensions", "price": "110", "description": "Volume/Classic mix" }] }
+        ],
+        "Men": [
+          { "subCategory": "Haircuts & Fades", "items": [{ "name": "Bespoke Scissor Cut", "price": "75", "description": "Tailored to facial structure" }] },
+          { "subCategory": "Beard Styling", "items": [{ "name": "Hot Towel Sculpt", "price": "45", "description": "Straight razor lineup" }] },
+          { "subCategory": "Hair Coloring", "items": [{ "name": "Global Color", "price": "90", "description": "Ammonia-free coverage" }] },
+          { "subCategory": "Facials & Detox", "items": [{ "name": "Charcoal Detox", "price": "95", "description": "Removes impurities" }] },
+          { "subCategory": "Massage & Spa", "items": [{ "name": "Deep Tissue", "price": "130", "description": "Muscle tension relief" }] },
+          { "subCategory": "Manicure & Pedicure", "items": [{ "name": "Executive Mani-Pedi", "price": "70", "description": "Nail buffing and scrub" }] },
+          { "subCategory": "Scalp Treatments", "items": [{ "name": "Anti-Dandruff Spa", "price": "60", "description": "Exfoliating and soothing" }] },
+          { "subCategory": "Waxing & Trimming", "items": [{ "name": "Chest & Back Trim", "price": "50", "description": "Clean grooming" }] },
+          { "subCategory": "Skin Lightening", "items": [{ "name": "De-Tan Treatment", "price": "80", "description": "Sun damage repair" }] },
+          { "subCategory": "Grooming Packages", "items": [{ "name": "The Groom", "price": "200", "description": "Hair, Beard, Facial, Spa" }] }
+        ]
+      },
+      "gallery": [
+      "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=600&auto=format&fit=crop", 
+      "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=600&auto=format&fit=crop"
+    ],
+      "testimonials": [
+        { "name": "Sarah Jenkins", "role": "Fashion Editor", "text": "The attention to detail here is unmatched. My balayage has never looked this seamless." },
+        { "name": "David R.", "role": "Entrepreneur", "text": "Best beard sculpt in the city. The hot towel treatment is the perfect mid-week reset." },
+        { "name": "Elena M.", "role": "Bride-to-be", "text": "They treated me like royalty. The glass hair treatment completely transformed my look." }
+      ]
+    }
+  }
